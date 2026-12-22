@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richel @ 18</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #1f3a8a; --ink: #ffffff; --accent: #c9d8ff; --cover: transparent; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, #4169e1, #1f3a8a); }
+#gallery header { background: linear-gradient(180deg, #4169e1, #1f3a8a) top / 100% 100vh no-repeat fixed; }
+:root { --page: gradient; --row: 260px; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: 'Raleway', Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+#cover { position: relative; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; background: var(--cover); overflow: hidden; }
+.brand { font-size: 11px; letter-spacing: .25em; }
+.joy { display: flex; align-items: center; font: clamp(110px, 27vw, 300px)/1 'Abril Fatface', Georgia, serif; color: var(--accent); }
+.joy span { position: relative; z-index: 1; }
+.joy img { width: .74em; height: .74em; border-radius: 50%; object-fit: cover; margin: 0 -.09em; }
+.date { font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
+h1 { font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: clamp(24px, 3.2vw, 38px); letter-spacing: .04em; text-transform: uppercase; max-width: 14em; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.btn { padding: 11px 18px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
+.btn.red { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.spark { position: absolute; color: var(--accent); animation: twinkle 3s ease-in-out infinite; pointer-events: none; }
+@keyframes twinkle { 50% { opacity: .15; transform: scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .spark { animation: none; } html { scroll-behavior: auto; } }
+
+header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; background: color-mix(in srgb, var(--bg) 96%, transparent); }
+header h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+header p { font-size: 9px; letter-spacing: .2em; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+header nav { display: flex; gap: 6px; }
+header nav > * { display: grid; place-items: center; width: 36px; height: 36px; }
+svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+
+/* justified rows: each photo grows in proportion to its aspect ratio */
+#grid { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 12px 40px; }
+#grid::after { content: ''; flex-grow: 1000; }
+.ph { position: relative; flex: var(--r) 1 calc(var(--r) * var(--row)); aspect-ratio: var(--r); cursor: zoom-in; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph:hover img { filter: brightness(.85); }
+
+dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 56px 12px; background: var(--bg); }
+dialog[open] { display: grid; place-items: center; grid-template: minmax(0,1fr) / minmax(0,1fr); }
+dialog img { max-width: 100%; max-height: 100%; min-height: 0; }
+dialog .bar { position: fixed; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 18px; font-size: 13px; }
+dialog button, dialog a { padding: 8px 12px; }
+#close { position: fixed; top: 8px; right: 12px; font-size: 24px; }
+@media (max-width: 600px) { :root { --row: 130px; } }
+.avatar { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; }
+@media (max-width: 600px) { .avatar { width: 48px; height: 48px; } }
+/* pop up each time it scrolls into view */
+.js .pop { opacity: 0; }
+.js .pop.in { animation: pop .7s cubic-bezier(.2,1.6,.4,1) both; animation-delay: var(--d, 0s); }
+@keyframes pop { from { opacity: 0; transform: translateY(40px) scale(.7); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js .pop { opacity: 1; } .js .pop.in { animation: none; } }
+/* only the photo moves; the background and buttons just fade */
+dialog { background: transparent; transition: background-color .3s ease; }
+dialog::backdrop { background: transparent; }
+dialog.lit { background: var(--bg); }
+dialog #close, dialog .bar { opacity: 0; transition: opacity .3s ease; }
+dialog.lit #close, dialog.lit .bar { opacity: 1; }
+#big, .ghost { width: 100%; height: 100%; max-width: 1200px; max-height: 1200px; object-fit: contain; will-change: transform; }
+dialog > img { grid-area: 1 / 1; }
+#close, dialog .bar { z-index: 1; }
+dialog { overflow: hidden; touch-action: pinch-zoom; color: var(--ink); }
+dialog .bar, #close { font-weight: 700; }
+.joy { font-size: clamp(60px, 22.2vw, 280px); }
+.joy img { width: .5em; height: .8em; border-radius: 6px; margin: 0 .03em; }
+</style>
+</head>
+<body>
+
+<section id="cover">
+  <span class="spark" style="left:8%;top:4%;font-size:28px;animation-delay:0s">✦</span><span class="spark" style="left:3%;top:56%;font-size:30px;animation-delay:0.7s">✦</span><span class="spark" style="left:12%;top:66%;font-size:34px;animation-delay:1.4s">✦</span><span class="spark" style="left:6%;top:30%;font-size:18px;animation-delay:2s">✦</span><span class="spark" style="right:7%;top:9%;font-size:16px;animation-delay:1s">✦</span><span class="spark" style="right:14%;top:74%;font-size:26px;animation-delay:2.4s">✦</span>
+  <img class="avatar pop" src="images/avatar.jpg" alt="">
+  <p class="brand pop" style="--d:.1s">NEKDAW FILMS</p>
+  <div style="--d:.2s" class="joy pop" role="img" aria-label="RICHEL"><span>R</span><img src="images/large/IMG_3357.jpg" alt=""><span>CHEL</span></div>
+  <p class="date pop" style="--d:.3s">November 29, 2026</p>
+  <h1 class="pop" style="--d:.4s">Richel @ 18</h1>
+  <div class="btns pop" style="--d:.5s">
+    <a class="btn" href="#gallery">View gallery</a>
+    <a class="btn red" href="https://github.com/natlabs3d-hash/richel-18/releases/download/v1/richel-18-part1.zip">Download part 1 (1397 MB)</a>
+    <a class="btn red" href="https://github.com/natlabs3d-hash/richel-18/releases/download/v1/richel-18-part2.zip">Download part 2 (1395 MB)</a>
+  </div>
+</section>
+
+<main id="gallery">
+  <header>
+    <div class="pop"><h2>Richel @ 18</h2><p>NEKDAW FILMS</p></div>
+    <nav>
+      <a href="#cover" title="Download all" aria-label="Download all"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></a>
+      <button id="share" title="Share" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M14 5l7 6-7 6v-4c-6 0-9 2-11 6 0-7 4-11 11-11z"/></svg></button>
+      <button id="play" title="Slideshow" aria-label="Slideshow"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+    </nav>
+  </header>
+  <div id="grid"></div>
+</main>
+
+<dialog id="box" aria-label="Photo viewer">
+  <button id="close" aria-label="Close">×</button>
+  <img id="big" alt="">
+  <div class="bar">
+    <button id="prev" aria-label="Previous photo">‹</button><span id="count"></span><button id="next" aria-label="Next photo">›</button>
+    <a id="dl" download>Download full resolution</a>
+  </div>
+</dialog>
+
+<script>
+// [file name, aspect ratio]
+const P = [["IMG_2776",0.667],["IMG_2777",0.667],["IMG_2779",0.667],["IMG_2780",1.5],["IMG_2781",1.5],["IMG_2782",1.5],["IMG_2783",0.667],["IMG_2784",0.667],["IMG_2785",0.667],["IMG_2786",0.667],["IMG_2788",0.667],["IMG_2792",0.667],["IMG_2793",0.667],["IMG_2795",1.5],["IMG_2796",0.667],["IMG_2797",0.667],["IMG_2800",0.667],["IMG_2801",0.667],["IMG_2804",1.5],["IMG_2805",1.5],["IMG_2807",1.5],["IMG_2809",0.667],["IMG_2810",0.667],["IMG_2811",1.5],["IMG_2812",1.5],["IMG_2813",0.667],["IMG_2814",1.5],["IMG_2815",1.5],["IMG_2816",1.5],["IMG_2817",0.667],["IMG_2818",0.667],["IMG_2820",0.667],["IMG_2821",0.667],["IMG_2823",0.667],["IMG_2824",1.5],["IMG_2825",1.5],["IMG_2826",0.667],["IMG_2827",0.667],["IMG_2829",0.667],["IMG_2830",1.5],["IMG_2831",1.5],["IMG_2832",1.5],["IMG_2833",0.667],["IMG_2834",0.667],["IMG_2836",0.667],["IMG_2837",0.667],["IMG_2839",0.667],["IMG_2841",0.667],["IMG_2842",1.5],["IMG_2843",1.5],["IMG_2844",1.5],["IMG_2846",1.5],["IMG_2847",0.667],["IMG_2848",0.667],["IMG_2849",0.667],["IMG_2850",1.5],["IMG_2851",1.5],["IMG_2852",1.5],["IMG_2853",1.5],["IMG_2854",0.667],["IMG_2855",0.667],["IMG_2856",0.667],["IMG_2857",1.5],["IMG_2858",1.5],["IMG_2860",1.5],["IMG_2861",1.5],["IMG_2862",0.667],["IMG_2866",1.5],["IMG_2870",1.5],["IMG_2871",1.5],["IMG_2872",1.5],["IMG_2873",0.667],["IMG_2875",0.667],["IMG_2876",0.667],["IMG_2877",1.5],["IMG_2878",1.5],["IMG_2879",1.5],["IMG_2880",1.5],["IMG_2881",1.5],["IMG_2882",1.5],["IMG_2883",1.5],["IMG_2884",1.5],["IMG_2885",0.667],["IMG_2886",0.667],["IMG_2889",1.5],["IMG_2890",1.5],["IMG_2891",1.5],["IMG_2892",1.5],["IMG_2893",1.5],["IMG_2894",1.5],["IMG_2895",1.5],["IMG_2896",1.5],["IMG_2898",1.5],["IMG_2899",1.5],["IMG_2900",1.5],["IMG_2901",1.5],["IMG_2902",1.5],["IMG_2903",1.5],["IMG_2904",1.5],["IMG_2905",0.667],["IMG_2906",0.667],["IMG_2907",0.667],["IMG_2908",0.667],["IMG_2909",0.667],["IMG_2910",0.667],["IMG_2911",0.667],["IMG_2912",0.667],["IMG_2913",0.667],["IMG_2914",0.667],["IMG_2915",0.667],["IMG_2916",1.5],["IMG_2917",1.5],["IMG_2919",1.5],["IMG_2920",1.5],["IMG_2921",1.5],["IMG_2922",1.5],["IMG_2924",0.667],["IMG_2925",1.5],["IMG_2926",1.5],["IMG_2927",1.5],["IMG_2928",1.5],["IMG_2929",1.5],["IMG_2932",0.667],["IMG_2933",0.667],["IMG_2934",0.667],["IMG_2935",0.667],["IMG_2938",0.667],["IMG_2939",0.667],["IMG_2940",1.5],["IMG_2941",0.667],["IMG_2942",1.5],["IMG_2943",1.5],["IMG_2944",1.5],["IMG_2946",1.5],["IMG_2947",1.5],["IMG_2948",1.5],["IMG_2950",1.5],["IMG_2951",1.5],["IMG_2952",1.5],["IMG_2953",1.5],["IMG_2955",1.5],["IMG_2956",1.5],["IMG_2957",1.5],["IMG_2958",1.5],["IMG_2959",1.5],["IMG_2960",1.5],["IMG_2961",1.5],["IMG_2962",1.5],["IMG_2963",1.5],["IMG_2964",1.5],["IMG_2965",1.5],["IMG_2966",1.5],["IMG_2967",1.5],["IMG_2969",1.5],["IMG_2970",1.5],["IMG_2971",1.5],["IMG_2972",1.5],["IMG_2973",1.5],["IMG_2974",1.5],["IMG_2975",1.5],["IMG_2976",0.667],["IMG_2977",0.667],["IMG_2978",1.5],["IMG_2979",1.5],["IMG_2980",1.5],["IMG_2981",1.5],["IMG_2985",1.5],["IMG_2986",1.5],["IMG_2987",1.5],["IMG_2988",1.5],["IMG_2989",1.5],["IMG_2991",1.5],["IMG_2994",1.5],["IMG_2996",1.5],["IMG_2998",1.5],["IMG_2999",1.5],["IMG_3000",1.5],["IMG_3001",1.5],["IMG_3004",1.5],["IMG_3005",1.5],["IMG_3007",1.5],["IMG_3012",1.5],["IMG_3014",1.5],["IMG_3015",1.5],["IMG_3016",0.667],["IMG_3018",0.667],["IMG_3021",1.5],["IMG_3023",1.5],["IMG_3024",1.5],["IMG_3025",1.5],["IMG_3026",0.667],["IMG_3027",1.5],["IMG_3029",1.5],["IMG_3030",1.5],["IMG_3031",1.5],["IMG_3032",1.5],["IMG_3033",1.5],["IMG_3034",1.5],["IMG_3035",1.5],["IMG_3037",0.667],["IMG_3039",1.5],["IMG_3040",1.5],["IMG_3041",1.5],["IMG_3042",1.5],["IMG_3043",1.5],["IMG_3044",1.5],["IMG_3046",1.5],["IMG_3047",1.5],["IMG_3049",1.5],["IMG_3050",1.5],["IMG_3051",1.5],["IMG_3053",1.5],["IMG_3054",1.5],["IMG_3055",1.5],["IMG_3057",1.5],["IMG_3059",1.5],["IMG_3060",1.5],["IMG_3061",1.5],["IMG_3062",1.5],["IMG_3063",1.5],["IMG_3064",1.5],["IMG_3065",1.5],["IMG_3066",1.5],["IMG_3067",1.5],["IMG_3068",0.667],["IMG_3069",1.5],["IMG_3070",1.5],["IMG_3071",1.5],["IMG_3072",1.5],["IMG_3073",1.5],["IMG_3074",1.5],["IMG_3075",1.5],["IMG_3076",1.5],["IMG_3077",1.5],["IMG_3079",1.5],["IMG_3081",1.5],["IMG_3082",1.5],["IMG_3083",1.5],["IMG_3084",1.5],["IMG_3085",1.5],["IMG_3087",1.5],["IMG_3088",1.5],["IMG_3089",1.5],["IMG_3090",1.5],["IMG_3091",1.5],["IMG_3092",1.5],["IMG_3093",0.667],["IMG_3094",0.667],["IMG_3095",0.667],["IMG_3097",1.5],["IMG_3099",1.5],["IMG_3102",1.5],["IMG_3104",1.5],["IMG_3106",1.5],["IMG_3107",0.667],["IMG_3108",0.667],["IMG_3109",1.5],["IMG_3110",1.5],["IMG_3111",1.5],["IMG_3112",1.5],["IMG_3114",1.5],["IMG_3116",1.5],["IMG_3117",1.5],["IMG_3118",1.5],["IMG_3119",1.5],["IMG_3121",1.5],["IMG_3122",1.5],["IMG_3123",1.5],["IMG_3124",1.5],["IMG_3125",1.5],["IMG_3126",1.5],["IMG_3127",1.5],["IMG_3128",1.5],["IMG_3129",1.5],["IMG_3130",1.5],["IMG_3131",1.5],["IMG_3132",1.5],["IMG_3133",1.5],["IMG_3134",1.5],["IMG_3135",1.5],["IMG_3136",1.5],["IMG_3137",1.5],["IMG_3138",1.5],["IMG_3139",1.5],["IMG_3140",1.5],["IMG_3142",1.5],["IMG_3143",1.5],["IMG_3144",1.5],["IMG_3145",1.5],["IMG_3146",1.5],["IMG_3147",1.5],["IMG_3150",1.5],["IMG_3152",1.5],["IMG_3155",1.5],["IMG_3156",1.5],["IMG_3158",1.5],["IMG_3159",1.5],["IMG_3160",1.5],["IMG_3161",1.5],["IMG_3162",1.5],["IMG_3163",1.5],["IMG_3164",1.5],["IMG_3165",1.5],["IMG_3166",1.5],["IMG_3167",1.5],["IMG_3168",1.5],["IMG_3169",1.5],["IMG_3170",1.5],["IMG_3172",1.5],["IMG_3173",1.5],["IMG_3174",1.5],["IMG_3175",1.5],["IMG_3176",1.5],["IMG_3177",1.5],["IMG_3178",1.5],["IMG_3179",1.5],["IMG_3180",1.5],["IMG_3183",1.5],["IMG_3184",1.5],["IMG_3187",1.5],["IMG_3189",1.5],["IMG_3191",1.5],["IMG_3192",0.667],["IMG_3193",0.667],["IMG_3195",0.667],["IMG_3197",0.667],["IMG_3198",0.667],["IMG_3199",0.667],["IMG_3200",0.667],["IMG_3201",0.667],["IMG_3203",1.5],["IMG_3204",1.5],["IMG_3205",0.667],["IMG_3206",0.667],["IMG_3207",1.5],["IMG_3208",1.5],["IMG_3209",1.5],["IMG_3210",1.5],["IMG_3214",1.5],["IMG_3219",0.667],["IMG_3220",0.667],["IMG_3221",0.667],["IMG_3223",0.667],["IMG_3224",0.667],["IMG_3225",0.667],["IMG_3227",1.5],["IMG_3228",1.5],["IMG_3232",1.5],["IMG_3236",1.5],["IMG_3238",1.5],["IMG_3239",1.5],["IMG_3240",1.5],["IMG_3242",1.5],["IMG_3243",1.5],["IMG_3244",1.5],["IMG_3245",1.5],["IMG_3246",1.5],["IMG_3247",1.5],["IMG_3248",1.5],["IMG_3249",1.5],["IMG_3250",1.5],["IMG_3251",1.5],["IMG_3252",1.5],["IMG_3253",1.5],["IMG_3254",1.5],["IMG_3255",1.5],["IMG_3256",1.5],["IMG_3257",1.5],["IMG_3258",1.5],["IMG_3259",1.5],["IMG_3260",1.5],["IMG_3261",1.5],["IMG_3263",0.667],["IMG_3264",0.667],["IMG_3265",0.667],["IMG_3266",0.667],["IMG_3267",0.667],["IMG_3268",0.667],["IMG_3269",0.667],["IMG_3270",0.667],["IMG_3271",0.667],["IMG_3272",0.667],["IMG_3273",1.5],["IMG_3274",1.5],["IMG_3277",1.5],["IMG_3278",1.5],["IMG_3280",0.667],["IMG_3281",0.667],["IMG_3282",0.667],["IMG_3284",1.5],["IMG_3285",1.5],["IMG_3286",1.5],["IMG_3287",1.5],["IMG_3290",1.5],["IMG_3291",1.5],["IMG_3292",1.5],["IMG_3294",1.5],["IMG_3295",1.5],["IMG_3296",1.5],["IMG_3297",1.5],["IMG_3298",1.5],["IMG_3299",0.667],["IMG_3300",0.667],["IMG_3301",1.5],["IMG_3302",1.5],["IMG_3303",1.5],["IMG_3305",1.5],["IMG_3306",1.5],["IMG_3307",0.667],["IMG_3308",0.667],["IMG_3309",1.5],["IMG_3310",0.667],["IMG_3311",0.667],["IMG_3312",0.667],["IMG_3313",0.667],["IMG_3314",1.5],["IMG_3316",1.5],["IMG_3317",1.5],["IMG_3321",0.667],["IMG_3323",0.667],["IMG_3324",0.667],["IMG_3327",0.667],["IMG_3329",0.667],["IMG_3330",0.667],["IMG_3332",0.667],["IMG_3334",0.667],["IMG_3337",0.667],["IMG_3339",0.667],["IMG_3341",0.667],["IMG_3342",0.667],["IMG_3343",0.667],["IMG_3344",0.667],["IMG_3345",0.667],["IMG_3346",0.667],["IMG_3347",0.667],["IMG_3348",0.667],["IMG_3349",0.667],["IMG_3351",0.667],["IMG_3352",1.5],["IMG_3353",1.5],["IMG_3354",1.5],["IMG_3355",1.5],["IMG_3356",1.5],["IMG_3357",1.5],["IMG_3359",0.667],["IMG_3360",0.667],["IMG_3362",0.667],["IMG_3364",0.667],["IMG_3365",0.667],["IMG_3367",0.667],["IMG_3370",0.667],["IMG_3371",0.667],["IMG_3372",1.5],["IMG_3373",1.5],["IMG_3374",1.5],["IMG_3376",1.5],["IMG_3377",1.5],["IMG_3378",1.5],["IMG_3379",1.5],["IMG_3380",1.5],["IMG_3381",1.5],["IMG_3382",1.5],["IMG_3383",1.5],["IMG_3386",0.667],["IMG_3387",1.5],["IMG_3388",1.5],["IMG_3389",1.5],["IMG_3390",1.5],["IMG_3392",1.5],["IMG_3393",1.5],["IMG_3394",1.5],["IMG_3396",1.5],["IMG_3397",1.5],["IMG_3398",0.667],["IMG_3399",0.667],["IMG_3400",0.667],["IMG_3401",0.667],["IMG_3402",0.667],["IMG_3403",0.667],["IMG_3404",0.667],["IMG_3405",1.5],["IMG_3407",1.5],["IMG_3408",1.5],["IMG_3409",1.5],["IMG_3410",0.667],["IMG_3411",0.667],["IMG_3412",1.5],["IMG_3413",1.5],["IMG_3414",1.5],["IMG_3415",1.5],["IMG_3416",1.5],["IMG_3417",1.5],["IMG_3419",1.5],["IMG_3420",1.5],["IMG_3421",1.5],["IMG_3422",1.5],["IMG_3423",1.5],["IMG_3424",1.5],["IMG_3425",1.5],["IMG_3426",1.5],["IMG_3427",1.5],["IMG_3428",1.5],["IMG_3429",1.5],["IMG_3430",1.5],["IMG_3433",1.5],["IMG_3436",1.5],["IMG_3441",1.5],["IMG_3443",1.5],["IMG_3445",1.5],["IMG_3446",1.5],["IMG_3447",1.5],["IMG_3449",1.5],["IMG_3450",1.5],["IMG_3451",1.5],["IMG_3453",1.5],["IMG_3454",1.5],["IMG_3455",1.5],["IMG_3456",1.5],["IMG_3457",1.5],["IMG_3458",1.5],["IMG_3460",1.5],["IMG_3461",1.5],["IMG_3462",1.5],["IMG_3463",1.5],["IMG_3464",1.5],["IMG_3465",1.5],["IMG_3466",1.5],["IMG_3467",1.5],["IMG_3468",1.5],["IMG_3469",1.5],["IMG_3470",1.5],["IMG_3471",1.5],["IMG_3472",1.5],["IMG_3473",1.5],["IMG_3474",1.5],["IMG_3475",1.5],["IMG_3476",1.5],["IMG_3477",1.5],["IMG_3478",0.667],["IMG_3479",0.667],["IMG_3480",0.667],["IMG_3481",0.667],["IMG_3482",0.667],["IMG_3483",1.5],["IMG_3484",1.5],["IMG_3485",0.667],["IMG_3486",0.667],["IMG_3487",0.667],["IMG_3488",0.667],["IMG_3489",0.667],["IMG_3490",0.667],["IMG_3491",0.667],["IMG_3492",1.5],["IMG_3493",1.5],["IMG_3494",1.5],["IMG_3495",1.5],["IMG_3496",1.5],["IMG_3497",1.5],["IMG_3498",1.5],["IMG_3499",1.5],["IMG_3500",1.5],["IMG_3501",1.5],["IMG_3502",1.5],["IMG_3503",1.5],["IMG_3504",1.5],["IMG_3505",1.5],["IMG_3507",1.5],["IMG_3508",1.5],["IMG_3509",1.5],["IMG_3510",1.5],["IMG_3511",1.5],["IMG_3512",1.5],["IMG_3515",1.5],["IMG_3516",1.5],["IMG_3517",1.5],["IMG_3518",1.5],["IMG_3519",1.5],["IMG_3521",1.5],["IMG_3522",1.5],["IMG_3523",1.5],["IMG_3524",1.5],["IMG_3525",1.5],["IMG_3527",1.5],["IMG_3528",1.5],["IMG_3529",1.5],["IMG_3530",1.5],["IMG_3531",1.5],["IMG_3532",1.5],["IMG_3533",1.5],["IMG_3534",1.5],["IMG_3535",1.5],["IMG_3536",1.5],["IMG_3537",1.5],["IMG_3538",1.5],["IMG_3539",1.5],["IMG_3540",1.5],["IMG_3541",1.5],["IMG_3542",1.5],["IMG_3543",1.5],["IMG_3544",1.5],["IMG_3545",1.5],["IMG_3546",1.5],["IMG_3547",1.5],["IMG_3549",1.5],["IMG_3550",1.5],["IMG_3551",1.5],["IMG_3552",1.5],["IMG_3553",1.5],["IMG_3554",1.5],["IMG_3555",1.5],["IMG_3556",1.5],["IMG_3557",1.5],["IMG_3558",1.5],["IMG_3559",1.5],["IMG_3560",1.5],["IMG_3561",1.5],["IMG_3562",1.5],["IMG_3563",1.5],["IMG_3564",1.5],["IMG_3565",1.5],["IMG_3566",1.5],["IMG_3567",1.5],["IMG_3568",1.5],["IMG_3569",1.5],["IMG_3570",1.5],["IMG_3571",1.5],["IMG_3572",1.5],["IMG_3573",1.5],["IMG_3574",1.5],["IMG_3575",1.5],["IMG_3576",1.5],["IMG_3577",1.5],["IMG_3578",1.5],["IMG_3582",1.5],["IMG_3583",1.5],["IMG_3584",1.5],["IMG_3585",1.5],["IMG_3586",1.5],["IMG_3587",1.5],["IMG_3589",0.667],["IMG_3590",0.667],["IMG_3591",0.667],["IMG_3592",0.667],["IMG_3593",0.667],["IMG_3594",0.667],["IMG_3595",0.667],["IMG_3596",0.667],["IMG_3597",0.667],["IMG_3598",0.667],["IMG_3599",1.5],["IMG_3600",1.5],["IMG_3601",1.5],["IMG_3602",1.5],["IMG_3603",1.5],["IMG_3604",1.5],["IMG_3609",1.5],["IMG_3610",1.5],["IMG_3614",1.5],["IMG_3616",1.5],["IMG_3617",1.5],["IMG_3619",1.5],["IMG_3621",1.5],["IMG_3623",0.667],["IMG_3624",0.667],["IMG_3625",0.667],["IMG_3626",0.667],["IMG_3627",0.667],["IMG_3628",0.667],["IMG_3630",0.667],["IMG_3631",0.667],["IMG_3632",0.667],["IMG_3633",0.667],["IMG_3634",1.5],["IMG_3635",1.5],["IMG_3636",1.5],["IMG_3638",1.5],["IMG_3639",1.5],["IMG_3640",1.5],["IMG_3642",1.5],["IMG_3643",1.5],["IMG_3644",1.5],["IMG_3645",1.5],["IMG_3647",1.5],["IMG_3648",1.5],["IMG_3649",1.5],["IMG_3650",1.5],["IMG_3652",1.5],["IMG_3653",1.5],["IMG_3654",1.5],["IMG_3656",1.5],["IMG_3657",1.5],["IMG_3661",1.5],["IMG_3662",1.5],["IMG_3663",1.5],["IMG_3664",1.5],["IMG_3665",1.5],["IMG_3666",1.5],["IMG_3667",1.5],["IMG_3668",1.5],["IMG_3670",1.5],["IMG_3671",1.5],["IMG_3672",1.5],["IMG_3673",1.5],["IMG_3674",1.5],["IMG_3675",1.5],["IMG_3676",1.5],["IMG_3677",1.5],["IMG_3678",1.5],["IMG_3679",1.5],["IMG_3680",1.5],["IMG_3681",1.5],["IMG_3682",1.5],["IMG_3683",1.5],["IMG_3684",1.5],["IMG_3685",1.5],["IMG_3686",1.5],["IMG_3687",1.5],["IMG_3688",1.5],["IMG_3689",1.5],["IMG_3690",1.5],["IMG_3691",1.5],["IMG_3692",1.5],["IMG_3693",1.5],["IMG_3694",1.5],["IMG_3695",0.667],["IMG_3696",0.667],["IMG_3697",0.667],["IMG_3698",1.5],["IMG_3699",1.5],["IMG_3700",1.5],["IMG_3701",1.5],["IMG_3702",1.5],["IMG_3703",1.5],["IMG_3704",1.5],["IMG_3705",1.5],["IMG_3706",1.5],["IMG_3707",1.5],["IMG_3708",1.5],["IMG_3709",1.5],["IMG_3710",1.5],["IMG_3712",1.5],["IMG_3713",1.5],["IMG_3716",1.5],["IMG_3719",1.5],["IMG_3720",1.5],["IMG_3721",0.667],["IMG_3723",0.667],["IMG_3726",1.5],["IMG_3727",1.5],["IMG_3728",1.5],["IMG_3729",1.5],["IMG_3730",1.5],["IMG_3731",1.5],["IMG_3732",1.5],["IMG_3733",1.5],["IMG_3734",1.5],["IMG_3735",1.5],["IMG_3736",1.5],["IMG_3739",1.5],["IMG_3740",1.5],["IMG_3741",1.5],["IMG_3742",1.5],["IMG_3744",1.5],["IMG_3745",1.5],["IMG_3746",1.5],["IMG_3747",1.5],["IMG_3748",1.5],["IMG_3749",1.5],["IMG_3750",1.5],["IMG_3751",1.5],["IMG_3752",1.5],["IMG_3754",1.5],["IMG_3755",1.5],["IMG_3756",1.5],["IMG_3757",1.5],["IMG_3758",1.5],["IMG_3759",1.5],["IMG_3760",1.5],["IMG_3761",1.5],["IMG_3762",1.5],["IMG_3763",1.5],["IMG_3764",1.5],["IMG_3765",1.5],["IMG_3766",1.5],["IMG_3767",1.5],["IMG_3768",1.5],["IMG_3769",1.5],["IMG_3770",1.5],["IMG_3771",1.5],["IMG_3772",1.5],["IMG_3775",1.5],["IMG_3776",1.5],["IMG_3777",1.5],["IMG_3778",1.5],["IMG_3779",1.5],["IMG_3780",1.5],["IMG_3781",1.5],["IMG_3782",1.5],["IMG_3783",1.5],["IMG_3784",1.5],["IMG_3785",1.5],["IMG_3786",1.5],["IMG_3787",1.5],["IMG_3788",1.5],["IMG_3790",1.5],["IMG_3791",1.5],["IMG_3793",1.5],["IMG_3794",1.5],["IMG_3796",1.5],["IMG_3797",1.5],["IMG_3798",1.5],["IMG_3800",1.5],["IMG_3801",1.5],["IMG_3802",1.5],["IMG_3803",1.5],["IMG_3804",1.5],["IMG_3805",1.5],["IMG_3807",1.5],["IMG_3808",1.5],["IMG_3809",1.5],["IMG_3811",1.5],["IMG_3813",1.5],["IMG_3814",1.5],["IMG_3815",1.5],["IMG_3816",1.5],["IMG_3817",1.5],["IMG_3818",1.5],["IMG_3819",1.5],["IMG_3820",1.5],["IMG_3822",1.5],["IMG_3823",1.5],["IMG_3824",0.667],["IMG_3825",0.667],["IMG_3826",0.667],["IMG_3827",1.5],["IMG_3828",1.5],["IMG_3829",1.5],["IMG_3830",1.5],["IMG_3831",1.5],["IMG_3832",1.5],["IMG_3833",1.5],["IMG_3834",1.5],["IMG_3835",1.5],["IMG_3836",1.5],["IMG_3837",0.667],["IMG_3838",0.667],["IMG_3839",1.5],["IMG_3840",1.5],["IMG_3841",1.5],["IMG_3843",1.5],["IMG_3844",1.5],["IMG_3845",1.5],["IMG_3846",1.5],["IMG_3847",1.5],["IMG_3848",1.5],["IMG_3849",1.5],["IMG_3850",1.5],["IMG_3851",1.5],["IMG_3852",1.5],["IMG_3853",1.5],["IMG_3854",1.5],["IMG_3855",1.5],["IMG_3856",1.5],["IMG_3857",1.5],["IMG_3858",1.5],["IMG_3859",1.5],["IMG_3860",1.5],["IMG_3861",1.5],["IMG_3862",1.5],["IMG_3865",1.5],["IMG_3866",1.5],["IMG_3867",1.5],["IMG_3868",1.5],["IMG_3869",1.5],["IMG_3870",1.5],["IMG_3871",1.5],["IMG_3873",0.667],["IMG_3874",0.667],["IMG_3876",0.667],["IMG_3879",1.5],["IMG_3880",1.5],["IMG_3882",1.5],["IMG_3884",1.5],["IMG_3887",1.5],["IMG_3888",0.667],["IMG_3890",1.5],["IMG_3891",1.5],["IMG_3899",1.5]];
+const $ = id => document.getElementById(id);
+let cur = 0, timer;
+
+P.forEach(([n, r], i) => {
+  const b = document.createElement('button');
+  b.className = 'ph';
+  b.style.setProperty('--r', r);
+  b.innerHTML = `<img loading="lazy" src="images/thumbnails/${n}.jpg" alt="Photo ${i + 1}">`;
+  b.onclick = () => zoomOpen(i);
+  $('grid').append(b);
+});
+
+function show(i) {
+  cur = (i + P.length) % P.length;
+  const n = P[cur][0];
+  $('big').src = `images/large/${n}.jpg`;
+  $('big').alt = `Photo ${cur + 1}`;
+  $('dl').href = `https://github.com/natlabs3d-hash/richel-18/releases/download/v1/${n}.jpg`;
+  $('count').textContent = `${cur + 1} of ${P.length}`;
+  if (!$('box').open) { $('box').showModal(); $('box').offsetWidth; $('box').classList.add('lit'); }
+}
+
+// transform that puts the big photo exactly over its thumbnail
+function overThumb(i) {
+  const t = document.querySelectorAll('.ph')[i].getBoundingClientRect(), b = $('big').getBoundingClientRect();
+  const w = Math.min(b.width, b.height * P[i][1]);
+  return `translate(${t.x + t.width / 2 - b.x - b.width / 2}px, ${t.y + t.height / 2 - b.y - b.height / 2}px) scale(${t.width / w})`;
+}
+const ms = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320;
+
+// open with the already loaded thumbnail so there is no wait, then sharpen
+function zoomOpen(i) {
+  show(i);
+  const big = $('big'), large = big.getAttribute('src');
+  big.src = `images/thumbnails/${P[i][0]}.jpg`;
+  const grow = big.animate({ transform: [overThumb(i), 'none'] }, { duration: ms(), easing: 'cubic-bezier(.3,0,.2,1)' });
+  const full = new Image();
+  full.src = large;
+  Promise.all([full.decode(), grow.finished]).then(() => { if (cur === i && $('box').open) big.src = large; }).catch(() => {});
+}
+
+let closing = false;
+function zoomClose() {
+  if (closing) return;
+  closing = true;
+  stop();
+  const tile = document.querySelectorAll('.ph')[cur], r = tile.getBoundingClientRect();
+  if (r.top < 70 || r.bottom > innerHeight) tile.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const shrink = $('big').animate({ transform: ['none', overThumb(cur)] }, { duration: ms(), easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' });
+  $('box').classList.remove('lit');
+  // a timer, not onfinish: a cancelled animation never fires it and the viewer would stay stuck
+  setTimeout(() => { $('box').close(); shrink.cancel(); closing = false; }, ms());
+}
+let run = 0;
+const ghosts = () => document.querySelectorAll('.ghost').forEach(g => g.remove());
+const stop = () => { run++; clearTimeout(timer); ghosts(); $('big').getAnimations().forEach(a => a.cancel()); };
+// slideshow: 1s per photo, slow zoom, blurred swipe from the previous one
+async function slide(i, id) {
+  const next = new Image();
+  next.src = `images/large/${P[(i + P.length) % P.length][0]}.jpg`;
+  await next.decode().catch(() => {});
+  if (id !== run) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const big = $('big');
+  ghosts();
+  let old;
+  if ($('box').open && !still) {
+    old = big.cloneNode();
+    old.removeAttribute('id');
+    old.className = 'ghost';
+    old.style.transform = getComputedStyle(big).transform;
+    big.before(old);
+  }
+  big.getAnimations().forEach(a => a.cancel());
+  show(i);
+  await big.decode().catch(() => {});
+  if (id !== run) return;
+  if (!still) {
+    big.animate({ transform: ['scale(1)', 'scale(1.12)'] }, { duration: 1500, easing: 'ease-out', fill: 'forwards' });
+    if (old) big.animate({ translate: ['100vw 0', '0 0'], filter: ['blur(28px)', 'blur(0px)'] }, { duration: 450, easing: 'cubic-bezier(.3,0,.2,1)' });
+    if (old) old.animate({ translate: ['0 0', '-100vw 0'], filter: ['blur(0px)', 'blur(28px)'] }, { duration: 450, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' }).onfinish = () => old.remove();
+  }
+  timer = setTimeout(() => slide(cur + 1, id), 1000);
+}
+$('prev').onclick = () => { stop(); show(cur - 1); };
+$('next').onclick = () => { stop(); show(cur + 1); };
+$('close').onclick = zoomClose;
+$('box').oncancel = e => { e.preventDefault(); zoomClose(); };
+$('box').onclose = () => { stop(); $('box').classList.remove('lit'); };
+$('box').onkeydown = e => { if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === 'ArrowRight') $('next').click(); };
+$('play').onclick = () => { stop(); slide(0, run); };
+// finger swipe: the photo follows the finger, then slides to the next or previous one
+let x0 = null, y0, dx = 0;
+$('box').addEventListener('touchstart', e => {
+  x0 = e.touches.length === 1 ? e.touches[0].clientX : null;  // two fingers = pinch zoom
+  if (x0 === null) return;
+  y0 = e.touches[0].clientY;
+  dx = 0;
+}, { passive: true });
+$('box').addEventListener('touchmove', e => {
+  if (x0 === null || e.touches.length > 1) return;
+  const x = e.touches[0].clientX - x0;
+  if (Math.abs(x) < 10 || Math.abs(x) < Math.abs(e.touches[0].clientY - y0)) return;
+  if (!dx) stop();
+  dx = x;
+  $('big').style.translate = `${dx}px 0`;
+}, { passive: true });
+const release = () => {
+  const moved = dx, big = $('big');
+  x0 = null;
+  dx = 0;
+  if (!moved) return;
+  big.style.translate = '';
+  const opts = { duration: ms() && 260, easing: 'ease-out' };
+  if (Math.abs(moved) < 50) return void big.animate({ translate: [`${moved}px 0`, '0 0'] }, opts);
+  const dir = moved < 0 ? 1 : -1;
+  const old = big.cloneNode();
+  old.removeAttribute('id');
+  old.className = 'ghost';
+  big.before(old);
+  show(cur + dir);
+  const i = cur, large = big.getAttribute('src'), full = new Image();
+  big.src = `images/thumbnails/${P[i][0]}.jpg`;
+  full.src = large;
+  full.decode().then(() => { if (cur === i) big.src = large; }).catch(() => {});
+  big.animate({ translate: [`${dir * innerWidth + moved}px 0`, '0 0'] }, opts);
+  old.animate({ translate: [`${moved}px 0`, `${-dir * innerWidth}px 0`] }, { ...opts, fill: 'forwards' });
+  setTimeout(() => old.remove(), opts.duration);
+};
+$('box').addEventListener('touchend', release);
+$('box').addEventListener('touchcancel', release);
+$('share').onclick = () => {
+  if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(() => {});
+  else navigator.clipboard.writeText(location.href).then(() => alert('Link copied'));
+};
+document.documentElement.classList.add('js');
+// watch the parent: the popping element itself moves, which would flicker at the edge
+document.querySelectorAll('#cover, #gallery header').forEach(box => new IntersectionObserver(([e]) =>
+  box.querySelectorAll('.pop').forEach(el => el.classList.toggle('in', e.isIntersecting)), { threshold: .2 }).observe(box));
+</script>
+</body>
+</html>
