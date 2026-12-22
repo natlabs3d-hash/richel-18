@@ -106,7 +106,7 @@ dialog .bar, #close { font-weight: 700; }
   <img id="big" alt="">
   <div class="bar">
     <button id="prev" aria-label="Previous photo">‹</button><span id="count"></span><button id="next" aria-label="Next photo">›</button>
-    <a id="dl" download>Download photo</a>
+    <a id="dl" download>Download full resolution</a>
   </div>
 </dialog>
 
@@ -130,7 +130,7 @@ function show(i) {
   const n = P[cur][0];
   $('big').src = `images/large/${n}.jpg`;
   $('big').alt = `Photo ${cur + 1}`;
-  $('dl').href = `images/large/${n}.jpg`;
+  $('dl').href = `https://github.com/natlabs3d-hash/richel-18/releases/download/v1/${n}.jpg`;
   $('count').textContent = `${cur + 1} of ${P.length}`;
   if (!$('box').open) { $('box').showModal(); $('box').offsetWidth; $('box').classList.add('lit'); }
 }
