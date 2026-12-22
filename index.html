@@ -84,8 +84,8 @@ dialog .bar, #close { font-weight: 700; }
   <h1 class="pop" style="--d:.4s">Richel @ 18</h1>
   <div class="btns pop" style="--d:.5s">
     <a class="btn" href="#gallery">View gallery</a>
-    <a class="btn red" href="https://github.com/natlabs3d-hash/richel-18/releases/download/v1/richel-18-part1.zip">Download part 1 (1397 MB)</a>
-    <a class="btn red" href="https://github.com/natlabs3d-hash/richel-18/releases/download/v1/richel-18-part2.zip">Download part 2 (1395 MB)</a>
+    <a class="btn red" href="images/richel-18-part1.zip" download>Download part 1 (61 MB)</a>
+    <a class="btn red" href="images/richel-18-part2.zip" download>Download part 2 (65 MB)</a>
   </div>
 </section>
 
@@ -106,7 +106,7 @@ dialog .bar, #close { font-weight: 700; }
   <img id="big" alt="">
   <div class="bar">
     <button id="prev" aria-label="Previous photo">‹</button><span id="count"></span><button id="next" aria-label="Next photo">›</button>
-    <a id="dl" download>Download full resolution</a>
+    <a id="dl" download>Download photo</a>
   </div>
 </dialog>
 
@@ -130,7 +130,7 @@ function show(i) {
   const n = P[cur][0];
   $('big').src = `images/large/${n}.jpg`;
   $('big').alt = `Photo ${cur + 1}`;
-  $('dl').href = `https://github.com/natlabs3d-hash/richel-18/releases/download/v1/${n}.jpg`;
+  $('dl').href = `images/large/${n}.jpg`;
   $('count').textContent = `${cur + 1} of ${P.length}`;
   if (!$('box').open) { $('box').showModal(); $('box').offsetWidth; $('box').classList.add('lit'); }
 }
